@@ -1,0 +1,213 @@
+[gd_scene format=3 uid="uid://bhk83burerd4"]
+
+[ext_resource type="Script" uid="uid://dqfrl6dq1hfd7" path="res://ui/app/app.gd" id="1_0u7vv"]
+[ext_resource type="Script" uid="uid://by4khtuccsve8" path="res://custom_nodes/app_tabbar.gd" id="2_bu57h"]
+[ext_resource type="Texture2D" uid="uid://cmcjabigtu1la" path="res://assets/icons/messages_panel_unselected.svg" id="2_p8k5k"]
+[ext_resource type="Script" uid="uid://bh4clvdw2p7rh" path="res://custom_nodes/app_tabs_container.gd" id="2_umppo"]
+[ext_resource type="PackedScene" uid="uid://dmbfdfef36222" path="res://ui/conversations_tab/conversations.tscn" id="3_1a2w8"]
+[ext_resource type="Texture2D" uid="uid://c5xilkbnun2gi" path="res://assets/icons/messages_panel_selected.svg" id="3_bu57h"]
+[ext_resource type="StyleBox" uid="uid://cqdo3ndymyfwu" path="res://assets/resources/theme/stylebox/border_bottom_panel.tres" id="3_gvu3n"]
+[ext_resource type="LabelSettings" uid="uid://bbrnyy3lln5o" path="res://assets/resources/theme/label_settings/tab_title.tres" id="4_44ocu"]
+[ext_resource type="StyleBox" uid="uid://bexsuhtesoj0n" path="res://assets/resources/theme/stylebox/border_top_panel.tres" id="4_mg5dg"]
+[ext_resource type="Texture2D" uid="uid://gvst7rhwjq74" path="res://assets/icons/map_unselected.svg" id="6_uullw"]
+[ext_resource type="Texture2D" uid="uid://bxblj4x1opfww" path="res://assets/icons/map_selected.svg" id="7_b461p"]
+[ext_resource type="Texture2D" uid="uid://ctstoqsuf7pld" path="res://assets/icons/settings_unselected.svg" id="8_enrou"]
+[ext_resource type="Texture2D" uid="uid://bw3nf8qg8gp8k" path="res://assets/icons/settings_selected.svg" id="9_1a2w8"]
+[ext_resource type="Texture2D" uid="uid://dpmedt0hpl425" path="res://assets/icons/photo_unselected.svg" id="9_jdmnf"]
+[ext_resource type="Texture2D" uid="uid://da13pxpol21h1" path="res://assets/icons/photo_selected.svg" id="10_mg5dg"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_s3hnc"]
+
+[node name="App" type="Control" unique_id=1273043404]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0u7vv")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=501193808]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="TabsContainer" type="Container" parent="VBoxContainer" unique_id=1434266418]
+unique_name_in_owner = true
+propagate_maximum_size = false
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("2_umppo")
+current_tab = 2
+metadata/_custom_type_script = "uid://bh4clvdw2p7rh"
+
+[node name="Map" type="Control" parent="VBoxContainer/TabsContainer" unique_id=1944637371]
+layout_mode = 2
+mouse_filter = 1
+metadata/tab_name = &"map"
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/TabsContainer/Map" unique_id=1839114395]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0.8246124, 0.0001477614, 0.70411813, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/TabsContainer/Map" unique_id=875623084]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/TabsContainer/Map/VBoxContainer" unique_id=1372627595]
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/panel = ExtResource("3_gvu3n")
+
+[node name="Label" type="Label" parent="VBoxContainer/TabsContainer/Map/VBoxContainer/PanelContainer" unique_id=2126063429]
+layout_mode = 2
+text = "Carte Shutter"
+label_settings = ExtResource("4_44ocu")
+horizontal_alignment = 1
+
+[node name="Conversations" parent="VBoxContainer/TabsContainer" unique_id=365645799 instance=ExtResource("3_1a2w8")]
+layout_mode = 2
+
+[node name="Photo" type="Control" parent="VBoxContainer/TabsContainer" unique_id=690794277]
+layout_mode = 2
+mouse_filter = 1
+metadata/tab_name = &"photo"
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/TabsContainer/Photo" unique_id=1502259998]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0, 0, 0, 1)
+
+[node name="Settings" type="Control" parent="VBoxContainer/TabsContainer" unique_id=1679863727]
+layout_mode = 2
+mouse_filter = 1
+metadata/tab_name = &"settings"
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/TabsContainer/Settings" unique_id=1107117147]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0.69031745, 0.41716793, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/TabsContainer/Settings" unique_id=241299803]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/TabsContainer/Settings/VBoxContainer" unique_id=1835975740]
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/panel = ExtResource("3_gvu3n")
+
+[node name="Label" type="Label" parent="VBoxContainer/TabsContainer/Settings/VBoxContainer/PanelContainer" unique_id=985316471]
+layout_mode = 2
+text = "Paramètres"
+label_settings = ExtResource("4_44ocu")
+horizontal_alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=418111488]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("4_mg5dg")
+
+[node name="TabBar" type="HBoxContainer" parent="VBoxContainer/PanelContainer" unique_id=1543272292]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("2_bu57h")
+metadata/_custom_type_script = "uid://by4khtuccsve8"
+
+[node name="Map" type="TextureButton" parent="VBoxContainer/PanelContainer/TabBar" unique_id=928116448]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_s3hnc")
+texture_normal = ExtResource("6_uullw")
+texture_pressed = ExtResource("7_b461p")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Conversations" type="TextureButton" parent="VBoxContainer/PanelContainer/TabBar" unique_id=564712172]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_s3hnc")
+texture_normal = ExtResource("2_p8k5k")
+texture_pressed = ExtResource("3_bu57h")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Photo" type="TextureButton" parent="VBoxContainer/PanelContainer/TabBar" unique_id=1060001632]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_pressed = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_s3hnc")
+texture_normal = ExtResource("9_jdmnf")
+texture_pressed = ExtResource("10_mg5dg")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Settings" type="TextureButton" parent="VBoxContainer/PanelContainer/TabBar" unique_id=2139891027]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_s3hnc")
+texture_normal = ExtResource("8_enrou")
+texture_pressed = ExtResource("9_1a2w8")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=675773438]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 61
+text = "How to recognize swiping
+
+There is a far easier way to recognize a swipe which I used initially. This method waited until the last InputEventScreenDrag was fired and the player let go of the screen. It would then send the swipe signal. This meant that I player would have already finished the entire move of the finger before any animation actually happened on screen, which felt slow and laggy. The second method I used was to use the relative parameter returned by an InputEventScreenDrag in order to respond more quickly but this had the problem that slow swipes would'nt register as the value would be very small for that specific input poll.
+
+This new method of detecting swipes works way better and is what I should have come up with from the start. Here is how it works.
+
+    When Touching the screen for the first time, an InputEventScreenTouch is returned with the event.pressed parameter being true. We then set a flag that the touch sequence has start and note the starting position
+    Once the player releases the screen, another InputEventScreenTouch event is returned only with the event.pressed set to false. We can therefore end the sequence and check to make sure the distance between first and last contact are beneath a specified threshold.
+    If a player swipes instead, godot returns InputEventScreenDrag events at a specific interval with many different parameters. We continue to check to see if the current drag is far enough away from our initial InputEventScreenTouch and once it is we ignore all future drags and send the signal. This allows us to drag as slowly as we want and always respect the deadzone while allowing for a relatively small deadzone compared to the relative approach.
+"

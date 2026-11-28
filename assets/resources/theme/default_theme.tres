@@ -1,0 +1,40 @@
+[gd_resource type="Theme" format=3 uid="uid://dswfcuasl5l38"]
+
+[ext_resource type="FontFile" uid="uid://dd4ec0vjyl0cd" path="res://assets/fonts/nevermind/NeverMind-Regular.ttf" id="2_kr1bs"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6sx45"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j8e3h"]
+content_margin_left = 25.0
+content_margin_top = 15.0
+content_margin_right = 25.0
+content_margin_bottom = 15.0
+bg_color = Color(0.14767197, 0.14767176, 0.14767179, 1)
+corner_radius_top_left = 64
+corner_radius_top_right = 64
+corner_radius_bottom_right = 64
+corner_radius_bottom_left = 64
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1156v"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rt0kq"]
+content_margin_left = 10.0
+
+[resource]
+default_font = ExtResource("2_kr1bs")
+default_font_size = 48
+HBoxContainer/constants/separation = 20
+MarginContainer/constants/margin_bottom = 20
+MarginContainer/constants/margin_left = 20
+MarginContainer/constants/margin_right = 20
+MarginContainer/constants/margin_top = 20
+MessageBalloon/base_type = &"RichTextLabel"
+MessageBalloon/styles/normal = SubResource("StyleBoxFlat_6sx45")
+ResponseField/base_type = &"RichTextLabel"
+ResponseField/styles/normal = SubResource("StyleBoxFlat_j8e3h")
+StatusLabel/base_type = &"RichTextLabel"
+StatusLabel/colors/default_color = Color(0.46666667, 0.46666667, 0.46666667, 1)
+StatusLabel/constants/visible_characters = 8
+TabContainer/styles/panel = SubResource("StyleBoxEmpty_1156v")
+VBoxContainer/constants/separation = 20
+VScrollBar/styles/scroll = SubResource("StyleBoxTexture_rt0kq")

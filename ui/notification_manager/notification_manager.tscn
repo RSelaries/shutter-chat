@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dbpberc1gln6i"]
+
+[ext_resource type="Script" uid="uid://d2t7wqqam4qg2" path="res://ui/notification_manager/notification_manager.gd" id="1_5wsxk"]
+
+[node name="NotificationManager" type="CanvasLayer" unique_id=257442418]
+script = ExtResource("1_5wsxk")
+
+[node name="NotifContainer" type="MarginContainer" parent="." unique_id=1614289375]
+unique_name_in_owner = true
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 40.0
+grow_horizontal = 2
+mouse_filter = 2

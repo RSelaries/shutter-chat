@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://dmbfdfef36222"]
+
+[ext_resource type="Script" uid="uid://tj02pe8y6k5j" path="res://ui/conversations_tab/conversations.gd" id="1_vrk01"]
+[ext_resource type="StyleBox" uid="uid://cqdo3ndymyfwu" path="res://assets/resources/theme/stylebox/border_bottom_panel.tres" id="2_ou0du"]
+[ext_resource type="LabelSettings" uid="uid://bbrnyy3lln5o" path="res://assets/resources/theme/label_settings/tab_title.tres" id="2_r5kjk"]
+[ext_resource type="PackedScene" uid="uid://y2327qm0evji" path="res://ui/conversations_tab/conversations_list/conversations_list.tscn" id="3_jtdfd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ou0du"]
+bg_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
+
+[node name="Conversations" type="Control" unique_id=813433415]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_vrk01")
+metadata/tab_name = &"conversations"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=599085030]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=1805948788]
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/panel = ExtResource("2_ou0du")
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer" unique_id=1625499270]
+layout_mode = 2
+text = "Discussions"
+label_settings = ExtResource("2_r5kjk")
+horizontal_alignment = 1
+
+[node name="ConversationsList" parent="VBoxContainer" unique_id=449630559 instance=ExtResource("3_jtdfd")]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ConversationPanelWrapper" type="Control" parent="." unique_id=1307506052]
+top_level = true
+z_index = 1018
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ConversationPanel" type="TabContainer" parent="ConversationPanelWrapper" unique_id=753851581]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ou0du")
+tabs_visible = false

@@ -1,0 +1,26 @@
+class_name ConversationsList
+extends ScrollContainer
+
+
+signal open_conversation(conversation_name: StringName)
+
+
+var opened_conversations: PackedStringArray
+
+
+@onready var conversation_labels_container: VBoxContainer = %ConversationLabelsContainer
+
+
+func _ready() -> void:
+	Conversations.conversations_tab._conversation_updated.connect(_on_conversation_updated)
+
+
+func _on_conversation_updated(conversation_name: StringName) -> void:
+	if conversation_name in opened_conversations:
+		return
+	else:
+		opened_conversations.append(conversation_name)
+		var new_conv: ConversationLabel = ConversationLabel.SCENE.instantiate()
+		new_conv.open_conversation.connect(open_conversation.emit)
+		new_conv.conversation_name = conversation_name
+		conversation_labels_container.add_child(new_conv)

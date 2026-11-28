@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://u8u436myrpiv"]
+
+[ext_resource type="Script" uid="uid://d1dntjpjef5pc" path="res://ui/conversations_tab/conversation_viewer/response/response.gd" id="1_mf74y"]
+[ext_resource type="Texture2D" uid="uid://c4dh05dkjafji" path="res://assets/icons/send.svg" id="2_xqpgp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7oakx"]
+content_margin_left = 30.0
+content_margin_top = 25.0
+content_margin_right = 30.0
+content_margin_bottom = 25.0
+bg_color = Color(0.14901961, 0.14901961, 0.14901961, 1)
+corner_radius_top_left = 64
+corner_radius_top_right = 64
+corner_radius_bottom_right = 64
+corner_radius_bottom_left = 64
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6vr41"]
+
+[node name="Response" type="HBoxContainer" unique_id=1544838715]
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+script = ExtResource("1_mf74y")
+
+[node name="ResponseContent" type="RichTextLabel" parent="." unique_id=95017161]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+theme_override_styles/normal = SubResource("StyleBoxFlat_7oakx")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6vr41")
+text = "Votre message..."
+fit_content = true
+vertical_alignment = 1
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1039290612]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+mouse_filter = 1
+texture_normal = ExtResource("2_xqpgp")

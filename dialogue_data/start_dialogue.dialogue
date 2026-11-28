@@ -1,0 +1,23 @@
+~ start
+# L'ami vient nous donner l'info
+ami_1: mec t'es au courant ?
+ami_1: Mamadou des doucettes a dis que ta soeur ct une slp ?
+- Quoient ?!
+	player: Quoient ?!
+	ami_1: ouais c'est un mec des doucettes
+- Cest qui se batar ?
+	player: Cest qui se batar ?
+	ami_1: c'est un mec des doucettes
+ami_1: att jcrois que je connais qq qui a sont shutter
+- vsy passe moi le contact que jlui remette les idées en plce
+	player: vsy passe moi le contact que jlui remette les idées en plce
+- nsm jmen fou de ce bouffon
+	$> GameStates.essaie_desquiver_rixe += 1
+	player: nsm jmen fou de ce bouffon
+$> debug("test du pipi")
+$> Conversations.start_conv(Conversations.CREATION_GROUPE, "start")
+=> END
+
+~ test
+player: eh jsp
+=> END

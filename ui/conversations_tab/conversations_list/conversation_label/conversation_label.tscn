@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cv0nididdfxra"]
+
+[ext_resource type="StyleBox" uid="uid://cqdo3ndymyfwu" path="res://assets/resources/theme/stylebox/border_bottom_panel.tres" id="1_dhgei"]
+[ext_resource type="Texture2D" uid="uid://dfe02qgf7gydp" path="res://assets/pfps/default_pfp.png" id="1_scf7u"]
+[ext_resource type="Script" uid="uid://b5oq4a2ddnjgy" path="res://ui/conversations_tab/conversations_list/conversation_label/conversation_label.gd" id="1_tn6p7"]
+[ext_resource type="LabelSettings" uid="uid://b2p1l3vlvou6o" path="res://assets/resources/theme/label_settings/conversation_name.tres" id="3_tn6p7"]
+[ext_resource type="LabelSettings" uid="uid://panonlyucyvo" path="res://assets/resources/theme/label_settings/conversation_status.tres" id="4_dhgei"]
+
+[node name="ConversationLabel" type="PanelContainer" unique_id=1135239863]
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+theme_override_styles/panel = ExtResource("1_dhgei")
+script = ExtResource("1_tn6p7")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1760054322]
+layout_mode = 2
+
+[node name="ConversationIcon" type="TextureRect" parent="HBoxContainer" unique_id=1519446353]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = ExtResource("1_scf7u")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1758489874]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ConversationName" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=15391358]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Nom de la conv"
+label_settings = ExtResource("3_tn6p7")
+text_overrun_behavior = 3
+
+[node name="ConversationStatus" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=1788528066]
+unique_name_in_owner = true
+layout_mode = 2
+text = "%s message(s) non lu "
+label_settings = ExtResource("4_dhgei")
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="OpenConversationBtn" type="Button" parent="." unique_id=32654321]
+unique_name_in_owner = true
+layout_mode = 2
+flat = true

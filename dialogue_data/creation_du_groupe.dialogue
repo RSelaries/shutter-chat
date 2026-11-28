@@ -1,0 +1,14 @@
+~ start
+$> debug("test du caca")
+$> add_status("%s a ajouté %s au groupe." % [Characters.AMI_1.display_name, Characters.ENNEMI_1.display_name])
+$> add_status("%s vous a ajouté au groupe." % [Characters.AMI_1.display_name])
+ami_1: eh sale batar on sait cque ta dis
+- [#icon=quit]Quitter le groupe
+	# Do quit group
+- Ouais gros connard vas niker ta race
+	player: Ouais gros connard vas niker ta race
+$> wait(3)
+ennemi_1: eh vs etes qui wsh ?
+$> wait(2)
+$> add_status("%s a ajouté Karim67 au groupe." % Characters.ENNEMI_1.display_name)
+=> END

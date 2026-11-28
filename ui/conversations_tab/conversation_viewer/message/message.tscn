@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dwgt8yuc8lqev"]
+
+[ext_resource type="Script" uid="uid://dgcifqikv3gnb" path="res://ui/conversations_tab/conversation_viewer/message/message.gd" id="1_bnlbu"]
+[ext_resource type="Texture2D" uid="uid://dfe02qgf7gydp" path="res://assets/pfps/default_pfp.png" id="1_ysjsd"]
+[ext_resource type="LabelSettings" uid="uid://b2p1l3vlvou6o" path="res://assets/resources/theme/label_settings/conversation_name.tres" id="2_chje5"]
+[ext_resource type="FontFile" uid="uid://ct62x8eev18k1" path="res://assets/fonts/nevermind/NeverMind-Light.ttf" id="4_xhtqi"]
+
+[node name="Message" type="HBoxContainer" unique_id=436869250]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 124.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+script = ExtResource("1_bnlbu")
+
+[node name="PfpTexture" type="TextureRect" parent="." unique_id=1473376147]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+texture = ExtResource("1_ysjsd")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=898117806]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="CharacterName" type="Label" parent="VBoxContainer" unique_id=978803579]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Athavan"
+label_settings = ExtResource("2_chje5")
+
+[node name="MessageContent" type="RichTextLabel" parent="VBoxContainer" unique_id=718132128]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("4_xhtqi")
+bbcode_enabled = true
+text = "Fzdzqdzqdzqd
+dzqdzqdzq
+dzqdzqdqz
+dzqd"
+fit_content = true

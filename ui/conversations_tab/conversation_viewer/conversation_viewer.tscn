@@ -1,0 +1,175 @@
+[gd_scene format=3 uid="uid://174fg64s685b"]
+
+[ext_resource type="Script" uid="uid://cn34qg8yyxsbm" path="res://ui/conversations_tab/conversation_viewer/conversation_viewer.gd" id="1_g0ouc"]
+[ext_resource type="StyleBox" uid="uid://cqdo3ndymyfwu" path="res://assets/resources/theme/stylebox/border_bottom_panel.tres" id="2_uiq0n"]
+[ext_resource type="Texture2D" uid="uid://cvsiv2bk3kssj" path="res://assets/icons/back_button.svg" id="3_cjp08"]
+[ext_resource type="LabelSettings" uid="uid://bbrnyy3lln5o" path="res://assets/resources/theme/label_settings/tab_title.tres" id="3_dlvno"]
+[ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="5_cjp08"]
+[ext_resource type="Script" uid="uid://cvg1xp4pwu757" path="res://ui/conversations_tab/conversation_viewer/auto_scroll_container.gd" id="5_rt0kq"]
+[ext_resource type="PackedScene" uid="uid://u8u436myrpiv" path="res://ui/conversations_tab/conversation_viewer/response/response.tscn" id="6_5lpy4"]
+[ext_resource type="Texture2D" uid="uid://daagp770aljan" path="res://assets/icons/scroll_bottom.svg" id="6_rt0kq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5lpy4"]
+bg_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 60
+
+[sub_resource type="Gradient" id="Gradient_1k7vs"]
+colors = PackedColorArray(0, 0, 0, 0.26666668, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rt0kq"]
+gradient = SubResource("Gradient_1k7vs")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_rt0kq"]
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0.26666668)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1k7vs"]
+gradient = SubResource("Gradient_rt0kq")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rt0kq"]
+content_margin_left = 36.0
+content_margin_top = 18.0
+content_margin_right = 36.0
+content_margin_bottom = 18.0
+bg_color = Color(0.18039216, 0.18039216, 0.18039216, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.46666667, 0.46666667, 0.46666667, 0.46666667)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 5
+shadow_offset = Vector2(0, 4)
+
+[node name="ConversationViewer" type="PanelContainer" unique_id=955009760]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_5lpy4")
+script = ExtResource("1_g0ouc")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1618261153]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_constants/separation = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=1915180848]
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/panel = ExtResource("2_uiq0n")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer" unique_id=2135553157]
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=1437212590]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="QuitConversationBtn" type="TextureButton" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=1711368080]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+texture_normal = ExtResource("3_cjp08")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ConversationName" type="Label" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=1288282785]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Nom de la discussion"
+label_settings = ExtResource("3_dlvno")
+horizontal_alignment = 1
+text_overrun_behavior = 4
+
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer" unique_id=432793018]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/MarginContainer2" unique_id=1924276444]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 4
+scroll_deadzone = 80
+script = ExtResource("5_rt0kq")
+bottom_threshold = 20.0
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/MarginContainer2/ScrollContainer" unique_id=1217527553]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_bottom = 60
+
+[node name="MessagesContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer2/ScrollContainer/MarginContainer" unique_id=1006279782]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 60
+
+[node name="ShadowTop" type="TextureRect" parent="VBoxContainer/MarginContainer2" unique_id=885481943]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+texture = SubResource("GradientTexture2D_rt0kq")
+
+[node name="ShadowBottom" type="TextureRect" parent="VBoxContainer/MarginContainer2" unique_id=1198399362]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+texture = SubResource("GradientTexture2D_1k7vs")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=1588588864]
+layout_mode = 2
+
+[node name="Wrapper" type="Control" parent="VBoxContainer/MarginContainer" unique_id=1204200031]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ScrollToBottomBtn" type="Button" parent="VBoxContainer/MarginContainer/Wrapper" unique_id=799606311]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_bottom = -64.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_rt0kq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rt0kq")
+action_mode = 0
+text = "Voir les nouveaux messages"
+icon = ExtResource("6_rt0kq")
+icon_alignment = 2
+
+[node name="ResponsesMenu" type="VBoxContainer" parent="VBoxContainer/MarginContainer" unique_id=1890156521 node_paths=PackedStringArray("response_template")]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("5_cjp08")
+response_template = NodePath("ResponseExemple")
+
+[node name="ResponseExemple" parent="VBoxContainer/MarginContainer/ResponsesMenu" unique_id=1544838715 instance=ExtResource("6_5lpy4")]
+layout_mode = 2
+
+[node name="NoResponse" parent="VBoxContainer/MarginContainer" unique_id=1783581892 instance=ExtResource("6_5lpy4")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+is_placeholder = true
+text = "Votre message..."

@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://b2p1l3vlvou6o"]
+
+[ext_resource type="FontFile" uid="uid://dsprmo04uxnk7" path="res://assets/fonts/nevermind/NeverMind-Bold.ttf" id="1_lv0bb"]
+
+[resource]
+font = ExtResource("1_lv0bb")
+font_size = 48

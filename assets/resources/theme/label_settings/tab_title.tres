@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://bbrnyy3lln5o"]
+
+[ext_resource type="FontFile" uid="uid://bh6rvp688dsj1" path="res://assets/fonts/nevermind/NeverMind-Heavy.ttf" id="1_2sfxl"]
+
+[resource]
+font = ExtResource("1_2sfxl")
+font_size = 52

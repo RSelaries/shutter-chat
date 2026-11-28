@@ -1,0 +1,8 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://panonlyucyvo"]
+
+[ext_resource type="FontFile" uid="uid://ct62x8eev18k1" path="res://assets/fonts/nevermind/NeverMind-Light.ttf" id="1_pdey4"]
+
+[resource]
+font = ExtResource("1_pdey4")
+font_size = 38
+font_color = Color(0.46666667, 0.46666667, 0.46666667, 1)
