@@ -15,6 +15,9 @@ corner_radius_top_right = 64
 corner_radius_bottom_right = 64
 corner_radius_bottom_left = 64
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iiio2"]
+content_margin_top = 60.0
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1156v"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rt0kq"]
@@ -35,6 +38,8 @@ ResponseField/styles/normal = SubResource("StyleBoxFlat_j8e3h")
 StatusLabel/base_type = &"RichTextLabel"
 StatusLabel/colors/default_color = Color(0.46666667, 0.46666667, 0.46666667, 1)
 StatusLabel/constants/visible_characters = 8
+StatusLabel/font_sizes/normal_font_size = 35
+StatusLabel/styles/normal = SubResource("StyleBoxEmpty_iiio2")
 TabContainer/styles/panel = SubResource("StyleBoxEmpty_1156v")
 VBoxContainer/constants/separation = 20
 VScrollBar/styles/scroll = SubResource("StyleBoxTexture_rt0kq")

@@ -2,12 +2,26 @@ class_name ResponseScene
 extends HBoxContainer
 
 
+const RESPONSE_NORMAL = preload("uid://b47o2cj5avy5q")
+const RESPONSE_ACTION = preload("uid://biu3innq4dhnw")
+
+
 @export var is_placeholder: bool = false
-@export var text: String
+
+var response: DialogueResponse
 
 @onready var response_content: RichTextLabel = $ResponseContent
+@onready var icon: TextureButton = $Icon
 
 
 func _ready() -> void:
-	response_content.add_theme_color_override(&"default_color", Color("#777") if is_placeholder else Color.WHITE)
-	response_content.text = text
+	if is_placeholder:
+		add_theme_color_override(&"default_color", Color("#777"))
+		response_content.text = "Votre réponse..."
+	elif response:
+		response_content.text = response.text
+		response_content.add_theme_stylebox_override(&"normal", RESPONSE_NORMAL)
+		if response.has_tag("action") or response.has_tag("quit"):
+			response_content.add_theme_stylebox_override(&"normal", RESPONSE_ACTION)
+		if response.get_tag_value("icon") != "":
+			icon.texture_normal = Icons.icons_list[response.get_tag_value("icon")]

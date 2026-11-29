@@ -114,13 +114,12 @@ bottom_threshold = 20.0
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_constants/margin_top = 60
+theme_override_constants/margin_top = 0
 theme_override_constants/margin_bottom = 60
 
 [node name="MessagesContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer2/ScrollContainer/MarginContainer" unique_id=1006279782]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 60
 
 [node name="ShadowTop" type="TextureRect" parent="VBoxContainer/MarginContainer2" unique_id=885481943]
 unique_name_in_owner = true
@@ -172,4 +171,3 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 8
 is_placeholder = true
-text = "Votre message..."

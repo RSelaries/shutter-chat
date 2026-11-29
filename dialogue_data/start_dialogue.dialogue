@@ -1,7 +1,7 @@
 ~ start
 # L'ami vient nous donner l'info
 ami_1: mec t'es au courant ?
-ami_1: Mamadou des doucettes a dis que ta soeur ct une slp ?
+ami_1: Mamadou a dis que ta soeur ct une slp
 - Quoient ?!
 	player: Quoient ?!
 	ami_1: ouais c'est un mec des doucettes
@@ -14,10 +14,9 @@ ami_1: att jcrois que je connais qq qui a sont shutter
 - nsm jmen fou de ce bouffon
 	$> GameStates.essaie_desquiver_rixe += 1
 	player: nsm jmen fou de ce bouffon
-$> debug("test du pipi")
 $> Conversations.start_conv(Conversations.CREATION_GROUPE, "start")
 => END
 
-~ test
-player: eh jsp
+~ groupe_quitte
+ami_1: pk ta quitté le groupe gros ?
 => END

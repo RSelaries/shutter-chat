@@ -1,5 +1,5 @@
 class_name Message
-extends HBoxContainer
+extends MarginContainer
 
 
 const SCENE = preload("uid://dwgt8yuc8lqev")
@@ -11,9 +11,15 @@ const SCENE = preload("uid://dwgt8yuc8lqev")
 
 var message_content: String
 var character_id: String
+var follow_up_message: bool = false
 
 
 func _ready() -> void:
-	character_name_label.text = Characters.get_character_name(character_id)
-	pfp_texture_rect.texture = Characters.get_character_pfp(character_id)
 	message_content_label.text = message_content
+	if follow_up_message:
+		character_name_label.hide()
+		pfp_texture_rect.texture = null
+		add_theme_constant_override(&"margin_top", 0)
+	else:
+		character_name_label.text = Characters.get_character_name(character_id)
+		pfp_texture_rect.texture = Characters.get_character_pfp(character_id)

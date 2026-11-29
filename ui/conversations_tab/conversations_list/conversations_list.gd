@@ -15,6 +15,13 @@ func _ready() -> void:
 	Conversations.conversations_tab._conversation_updated.connect(_on_conversation_updated)
 
 
+func remove_conversation(conversation_name: StringName) -> void:
+	opened_conversations.erase(conversation_name)
+	for child:ConversationLabel in conversation_labels_container.get_children():
+		if child.conversation_name == conversation_name:
+			child.queue_free()
+
+
 func _on_conversation_updated(conversation_name: StringName) -> void:
 	if conversation_name in opened_conversations:
 		return

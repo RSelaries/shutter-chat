@@ -2,6 +2,9 @@ class_name ConversationViewer
 extends PanelContainer
 
 
+# Delete the conversation
+@warning_ignore("unused_signal") signal quit_group
+# Quit viewing the conversation
 signal quit_conversation
 signal open_conversation
 signal updated
@@ -24,6 +27,8 @@ var locals: Dictionary = {}
 ## The current line
 var dialogue_line: DialogueLine: set = _set_dialogue_line
 
+var _previous_dialogue_line: DialogueLine = null
+#var _next_dialogue_line: DialogueLine
 var _scrolling: bool = false
 var _swipping: bool = false
 var _swipping_value: float = 0.0
@@ -93,6 +98,7 @@ func start(res: DialogueResource, cue: String = "") -> void:
 
 ## Go to the next line
 func next(next_id: String) -> void:
+	_previous_dialogue_line = dialogue_line
 	dialogue_line = await dialogue_resource.get_next_dialogue_line(next_id, temporary_game_states)
 
 
@@ -103,23 +109,29 @@ func apply_dialogue_line() -> void:
 	responses_menu.responses = dialogue_line.responses
 	
 	# Create new message
-	var new_message: Message = Message.SCENE.instantiate()
-	new_message.character_id = dialogue_line.character
-	new_message.message_content = dialogue_line.text
-	messages_container.add_child(new_message)
-	
-	# Add to log
-	group.log.append({"text": dialogue_line.text, "character": dialogue_line.character})
-	
-	# Send notification if message not visible
-	if not is_visible_in_tree():
-		var notif_text: String = dialogue_line.text
-		if notif_text.length() >= 144:
-			notif_text = notif_text.substr(0, 143) + "..."
-		var notif: Notification.Notif = Notification.Notif.create(group.name, dialogue_line.text, group.icon)
-		notif.destroy_signal = visibility_changed
-		group.unread += 1
-		NotificationManager.show_notification(notif, open_conversation.emit)
+	if dialogue_line.character and dialogue_line.text:
+		var new_message: Message = Message.SCENE.instantiate()
+		new_message.character_id = dialogue_line.character
+		new_message.message_content = dialogue_line.text
+		# Is follow up message ?
+		if _previous_dialogue_line:
+			if _previous_dialogue_line.character == dialogue_line.character:
+				new_message.follow_up_message = true
+		# Add message
+		messages_container.add_child(new_message)
+		
+		# Add to log
+		group.log.append({"text": dialogue_line.text, "character": dialogue_line.character})
+		
+		# Send notification if message not visible
+		if not is_visible_in_tree():
+			var notif_text: String = dialogue_line.text
+			if notif_text.length() >= 144:
+				notif_text = notif_text.substr(0, 143) + "..."
+			var notif: Notification.Notif = Notification.Notif.create(group.name, dialogue_line.text, group.icon)
+			notif.destroy_signal = visibility_changed
+			group.unread += 1
+			NotificationManager.show_notification(notif, open_conversation.emit)
 	
 	# Conversation updated
 	updated.emit()
@@ -130,7 +142,7 @@ func apply_dialogue_line() -> void:
 		responses_menu.focus_first_item()
 	else:
 		if dialogue_line.time in ["auto", ""]:
-			await get_tree().create_timer(dialogue_line.text.length() * 0.1).timeout
+			await get_tree().create_timer(dialogue_line.text.length() * 0.05).timeout
 		elif get(dialogue_line.time) is Signal:
 			await get(dialogue_line.time)
 		else:
@@ -141,6 +153,7 @@ func apply_dialogue_line() -> void:
 
 
 func add_status(status: String, notif: bool = true) -> void:
+	_previous_dialogue_line = null
 	var status_node := RichTextLabel.new()
 	status_node.theme_type_variation = &"StatusLabel"
 	status_node.text = status
@@ -149,7 +162,14 @@ func add_status(status: String, notif: bool = true) -> void:
 	messages_container.add_child(status_node)
 	group.log.append({"text": status, "type": "status"})
 	if notif:
-		pass
+		if not is_visible_in_tree():
+			var notif_text: String = status
+			if notif_text.length() >= 144:
+				notif_text = notif_text.substr(0, 143) + "..."
+			var notification_obj: Notification.Notif = Notification.Notif.create(group.name, status, group.icon)
+			notification_obj.destroy_signal = visibility_changed
+			group.unread += 1
+			NotificationManager.show_notification(notification_obj, open_conversation.emit)
 
 
 func _on_response_selected(response: DialogueResponse) -> void:

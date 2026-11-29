@@ -44,10 +44,6 @@ static var conversations_list: ConversationsList
 signal _conversation_updated(conversation_name: StringName)
 
 
-#@onready var conversation_panel: TabContainer = %ConversationPanel
-#@onready var conversations_list: ConversationsList = %ConversationsList
-
-
 static func start_conv(conversation_name: StringName, cue: String) -> void:
 	# If the conversation viewer was not created yet
 	if not conversations[conversation_name].group.get("node"):
@@ -55,6 +51,9 @@ static func start_conv(conversation_name: StringName, cue: String) -> void:
 		new_conv.group = conversations[conversation_name].group
 		# connect previous button
 		new_conv.quit_conversation.connect(conversation_panel.hide)
+		new_conv.quit_group.connect(func():
+				conversations_list.remove_conversation(conversation_name)
+				conversation_panel.hide())
 		new_conv.open_conversation.connect(func():
 				App.root.node.tabs_container.change_tab(AppTab.find_tab(&"conversations"))
 				App.root.node.tab_bar.select_tab(AppTab.find_tab(&"conversations"), false)
@@ -66,7 +65,6 @@ static func start_conv(conversation_name: StringName, cue: String) -> void:
 	conv_node.start(conversations[conversation_name].resource, cue)
 	conversation_updated.emit(conversation_name)
 	conversations_list._on_conversation_updated(conversation_name)
-	
 
 
 func _init() -> void:
