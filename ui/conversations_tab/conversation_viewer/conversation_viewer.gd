@@ -12,6 +12,8 @@ signal updated
 
 const SCENE = preload("uid://174fg64s685b")
 const SWIPPING_DEADZONE = 80
+const WAIT_TIME_PER_CARACTER = 0.05
+const MESSAGE_WAIT_TIME = 0.5
 
 
 #var conversation_name: String
@@ -44,6 +46,8 @@ var _swipping_velocity: float
 @onready var scroll_to_bottom_btn: Button = %ScrollToBottomBtn
 @onready var shadow_top: TextureRect = %ShadowTop
 @onready var shadow_bottom: TextureRect = %ShadowBottom
+@onready var writing_hint: HBoxContainer = %WritingHint
+@onready var wrinting_pfp: TextureRect = %WrintingPfp
 
 
 func _ready() -> void:
@@ -60,6 +64,7 @@ func _ready() -> void:
 	conversation_name_label.text = group.name
 	
 	scroll_to_bottom_btn.hide()
+	writing_hint.hide()
 
 
 func _exit_tree() -> void:
@@ -104,9 +109,22 @@ func next(next_id: String) -> void:
 
 ## Apply any changes to the balloon given a new [DialogueLine].
 func apply_dialogue_line() -> void:
+	# Update responses
 	no_response.show()
-	
 	responses_menu.responses = dialogue_line.responses
+	
+	# Wait before showing line
+	if dialogue_line.character != "player":
+		# Show writing hint
+		if dialogue_line.text != "":
+			writing_hint.show()
+			wrinting_pfp.texture = Characters.get_character_pfp(dialogue_line.character)
+		
+		# Wait
+		await get_tree().create_timer(dialogue_line.text.length() * WAIT_TIME_PER_CARACTER).timeout
+		
+		# Hide writing prompt
+		writing_hint.hide()
 	
 	# Create new message
 	if dialogue_line.character and dialogue_line.text:
@@ -136,19 +154,16 @@ func apply_dialogue_line() -> void:
 	# Conversation updated
 	updated.emit()
 	
-	# Wait for next line
+	# Go to next line
 	if dialogue_line.responses.size() > 0:
 		no_response.hide()
 		responses_menu.focus_first_item()
 	else:
 		if dialogue_line.time in ["auto", ""]:
-			await get_tree().create_timer(dialogue_line.text.length() * 0.05).timeout
-		elif get(dialogue_line.time) is Signal:
-			await get(dialogue_line.time)
+			await get_tree().create_timer(MESSAGE_WAIT_TIME).timeout
 		else:
 			var time: float = dialogue_line.time.to_float()
 			await get_tree().create_timer(time).timeout
-		
 		next(dialogue_line.next_id)
 
 
@@ -156,6 +171,7 @@ func add_status(status: String, notif: bool = true) -> void:
 	_previous_dialogue_line = null
 	var status_node := RichTextLabel.new()
 	status_node.theme_type_variation = &"StatusLabel"
+	status_node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	status_node.text = status
 	status_node.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	status_node.fit_content = true

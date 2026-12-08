@@ -21,5 +21,4 @@ func _ready() -> void:
 	tabs_container.tab_swiped.connect(tab_bar.select_tab.bind(false))
 	root.node = self
 	
-	await get_tree().create_timer(1.0).timeout
 	Conversations.start_conv(Conversations.START_CONVERSATION, "start")

@@ -2,20 +2,28 @@
 # L'ami vient nous donner l'info
 ami_1: mec t'es au courant ?
 ami_1: Mamadou a dis que ta soeur ct une slp
+
+$> wait(0.5)
 - Quoient ?!
 	player: Quoient ?!
 	ami_1: ouais c'est un mec des doucettes
 - Cest qui se batar ?
 	player: Cest qui se batar ?
 	ami_1: c'est un mec des doucettes
+
 ami_1: att jcrois que je connais qq qui a sont shutter
+
+$> wait(0.5)
 - vsy passe moi le contact que jlui remette les idées en plce
 	player: vsy passe moi le contact que jlui remette les idées en plce
 - nsm jmen fou de ce bouffon
 	$> GameStates.essaie_desquiver_rixe += 1
 	player: nsm jmen fou de ce bouffon
+
+$> wait(0.5)
 $> Conversations.start_conv(Conversations.CREATION_GROUPE, "start")
 => END
+
 
 ~ groupe_quitte
 ami_1: pk ta quitté le groupe gros ?

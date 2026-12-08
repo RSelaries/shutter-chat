@@ -16,7 +16,7 @@ var response: DialogueResponse
 
 func _ready() -> void:
 	if is_placeholder:
-		add_theme_color_override(&"default_color", Color("#777"))
+		response_content.add_theme_color_override(&"default_color", Color("#777"))
 		response_content.text = "Votre réponse..."
 	elif response:
 		response_content.text = response.text

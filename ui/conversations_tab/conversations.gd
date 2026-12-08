@@ -21,7 +21,7 @@ static var groups = {
 	},
 	"groupe_rixe": {
 		"name": ', '.join([Characters.AMI_1.display_name, Characters.ENNEMI_1.display_name]),
-		"icon": Characters.DEFAULT_PFP,
+		"icon": Characters.SOYJACK_PFP,
 		"unread": 0, "log": [], "node": null,
 	},
 }

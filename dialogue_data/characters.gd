@@ -4,6 +4,7 @@ extends RefCounted
 
 const DEFAULT_PFP = preload("uid://dfe02qgf7gydp")
 const JOHN_PORK_PFP = preload("uid://id4vw41duqgn")
+const SOYJACK_PFP = preload("uid://bowiyrwjbn7qg")
 
 
 const characters_list: Dictionary[StringName, Dictionary] = {
@@ -14,7 +15,7 @@ const characters_list: Dictionary[StringName, Dictionary] = {
 
 const PLAYER = { "display_name": "Toi", "pfp": DEFAULT_PFP }
 const AMI_1 = { "display_name": "John Pork (Ami 1)", "pfp": JOHN_PORK_PFP }
-const ENNEMI_1 = { "display_name": "Mamadou des Doucettes", "pfp": DEFAULT_PFP }
+const ENNEMI_1 = { "display_name": "Mamadou des Doucettes", "pfp": SOYJACK_PFP }
 
 
 static func get_character_name(character_id: StringName) -> String:

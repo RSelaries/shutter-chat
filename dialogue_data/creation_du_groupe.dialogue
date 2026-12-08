@@ -1,34 +1,47 @@
 ~ start
 $> add_status("%s a ajouté %s au groupe." % [Characters.AMI_1.display_name, Characters.ENNEMI_1.display_name], false)
 $> add_status("%s vous a ajouté au groupe." % [Characters.AMI_1.display_name])
+$> wait(0.5)
 
 ami_1: eh sale batar on sait cque ta dis
 
+$> wait(0.5)
 - [#action,#icon=quit][i]Quitter le groupe[/i]
 	=> quitter_groupe
 
 - Ouais gros connard vas niker ta race
-	player: Ouais gros connard vas niker ta race
-	$> wait(3)
-	ennemi_1: eh vs etes qui wsh ?
-	$> wait(2)
-	$> add_status("%s a ajouté Karim67 au groupe." % Characters.ENNEMI_1.display_name)
-	$> add_status("%s a ajouté BsmlhLesTenebs au groupe." % Characters.ENNEMI_1.display_name)
-	ennemi_1: et vous allez faire quoi même ?
-	ami_1: vs nous faite pas peur bande de zgegs
-	$> add_status("%s a ajouté Grandukartié au groupe." % Characters.AMI_1.display_name)
-	
-	- Eh les vars en vrai jmen branle
-		player: Eh les vars en vrai jmen branle
-		- [#action][i]Rester sur le groupe[/i]
-			# Do nothing
-		- [#action,#icon=quit][i]Quitter le groupe[/i]
-			=> quitter_groupe
-	
-	- [#icon=action]Ne rien dire
+	=> insultes
 => END
 
+
+~ insultes
+player: Ouais gros connard vas niker ta race
+$> wait(3)
+ennemi_1: eh vs etes qui wsh ?
+$> wait(2)
+$> add_status("%s a ajouté Karim67 au groupe." % Characters.ENNEMI_1.display_name)
+$> wait(0.5)
+$> add_status("%s a ajouté BsmlhLesTenebs au groupe." % Characters.ENNEMI_1.display_name)
+$> wait(0.7)
+ennemi_1: et vous allez faire quoi même ?
+ami_1: vs nous faite pas peur bande de zgegs
+$> add_status("%s a ajouté Grandukartié au groupe." % Characters.AMI_1.display_name)
+
+$> wait(0.5)
+- Eh les vars en vrai jmen branle
+	player: Eh les gars en vrai jmen branle
+	- [#action][i]Rester sur le groupe[/i]
+		$> wait(0)
+	- [#action,#icon=quit][i]Quitter le groupe[/i]
+		=> quitter_groupe
+
+- [#icon=action]Ne rien dire
+	$> wait(0)
+=> END
+
+
 ~ quitter_groupe
+$> GameStates.essaie_desquiver_rixe += 1
 $> quit_group.emit()
 $> wait(1)
 $> start_conv(START_CONVERSATION, "groupe_quitte")

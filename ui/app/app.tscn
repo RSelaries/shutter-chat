@@ -190,24 +190,3 @@ texture_normal = ExtResource("8_enrou")
 texture_pressed = ExtResource("9_1a2w8")
 ignore_texture_size = true
 stretch_mode = 5
-
-[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=675773438]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/normal_font_size = 61
-text = "How to recognize swiping
-
-There is a far easier way to recognize a swipe which I used initially. This method waited until the last InputEventScreenDrag was fired and the player let go of the screen. It would then send the swipe signal. This meant that I player would have already finished the entire move of the finger before any animation actually happened on screen, which felt slow and laggy. The second method I used was to use the relative parameter returned by an InputEventScreenDrag in order to respond more quickly but this had the problem that slow swipes would'nt register as the value would be very small for that specific input poll.
-
-This new method of detecting swipes works way better and is what I should have come up with from the start. Here is how it works.
-
-    When Touching the screen for the first time, an InputEventScreenTouch is returned with the event.pressed parameter being true. We then set a flag that the touch sequence has start and note the starting position
-    Once the player releases the screen, another InputEventScreenTouch event is returned only with the event.pressed set to false. We can therefore end the sequence and check to make sure the distance between first and last contact are beneath a specified threshold.
-    If a player swipes instead, godot returns InputEventScreenDrag events at a specific interval with many different parameters. We continue to check to see if the current drag is far enough away from our initial InputEventScreenTouch and once it is we ignore all future drags and send the signal. This allows us to drag as slowly as we want and always respect the deadzone while allowing for a relatively small deadzone compared to the relative approach.
-"
