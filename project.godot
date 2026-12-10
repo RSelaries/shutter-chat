@@ -21,6 +21,7 @@ config/icon="uid://diauecomlc1s5"
 NotificationManager="*uid://dbpberc1gln6i"
 DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
 GameStates="*uid://b28g187cwf0my"
+Conversations="*uid://c8fsetklibgxp"
 
 [dialogic]
 
@@ -75,7 +76,7 @@ text/autoadvance_enabled=true
 
 [dialogue_manager]
 
-runtime/state_autoload_shortcuts=["Conversations", "GameStates"]
+runtime/state_autoload_shortcuts=["Conversations", "GameStates", "ConversationsTab"]
 runtime/warn_about_method_property_or_signal_name_conflicts=true
 
 [display]
@@ -196,7 +197,7 @@ pointing/emulate_touch_from_mouse=true
 
 [internationalization]
 
-locale/translations_pot_files=PackedStringArray("res://dialogue_data/start_dialogue.dialogue", "res://dialogue_data/creation_du_groupe.dialogue")
+locale/translations_pot_files=PackedStringArray("res://dialogue_data/start_dialogue.dialogue", "res://dialogue_data/creation_du_groupe.dialogue", "res://dialogue_data/daron.dialogue")
 
 [physics]
 

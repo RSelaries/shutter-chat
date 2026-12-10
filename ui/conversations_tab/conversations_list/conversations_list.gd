@@ -12,7 +12,7 @@ var opened_conversations: PackedStringArray
 
 
 func _ready() -> void:
-	Conversations.conversations_tab._conversation_updated.connect(_on_conversation_updated)
+	ConversationsTab.conversations_tab._conversation_updated.connect(_on_conversation_updated)
 
 
 func remove_conversation(conversation_name: StringName) -> void:

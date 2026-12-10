@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dmbfdfef36222"]
 
-[ext_resource type="Script" uid="uid://tj02pe8y6k5j" path="res://ui/conversations_tab/conversations.gd" id="1_vrk01"]
+[ext_resource type="Script" uid="uid://tj02pe8y6k5j" path="res://ui/conversations_tab/conversations_tab.gd" id="1_vrk01"]
 [ext_resource type="StyleBox" uid="uid://cqdo3ndymyfwu" path="res://assets/resources/theme/stylebox/border_bottom_panel.tres" id="2_ou0du"]
 [ext_resource type="LabelSettings" uid="uid://bbrnyy3lln5o" path="res://assets/resources/theme/label_settings/tab_title.tres" id="2_r5kjk"]
 [ext_resource type="PackedScene" uid="uid://y2327qm0evji" path="res://ui/conversations_tab/conversations_list/conversations_list.tscn" id="3_jtdfd"]

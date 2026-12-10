@@ -5,10 +5,12 @@
 [ext_resource type="Texture2D" uid="uid://cmcjabigtu1la" path="res://assets/icons/messages_panel_unselected.svg" id="2_p8k5k"]
 [ext_resource type="Script" uid="uid://bh4clvdw2p7rh" path="res://custom_nodes/app_tabs_container.gd" id="2_umppo"]
 [ext_resource type="PackedScene" uid="uid://dmbfdfef36222" path="res://ui/conversations_tab/conversations.tscn" id="3_1a2w8"]
+[ext_resource type="PackedScene" uid="uid://dk7y0y2sushvg" path="res://ui/map_tab/map.tscn" id="3_44ocu"]
 [ext_resource type="Texture2D" uid="uid://c5xilkbnun2gi" path="res://assets/icons/messages_panel_selected.svg" id="3_bu57h"]
 [ext_resource type="StyleBox" uid="uid://cqdo3ndymyfwu" path="res://assets/resources/theme/stylebox/border_bottom_panel.tres" id="3_gvu3n"]
 [ext_resource type="LabelSettings" uid="uid://bbrnyy3lln5o" path="res://assets/resources/theme/label_settings/tab_title.tres" id="4_44ocu"]
 [ext_resource type="StyleBox" uid="uid://bexsuhtesoj0n" path="res://assets/resources/theme/stylebox/border_top_panel.tres" id="4_mg5dg"]
+[ext_resource type="PackedScene" uid="uid://c5he567m5we4r" path="res://ui/photo_tab/photo.tscn" id="5_8cpav"]
 [ext_resource type="Texture2D" uid="uid://gvst7rhwjq74" path="res://assets/icons/map_unselected.svg" id="6_uullw"]
 [ext_resource type="Texture2D" uid="uid://bxblj4x1opfww" path="res://assets/icons/map_selected.svg" id="7_b461p"]
 [ext_resource type="Texture2D" uid="uid://ctstoqsuf7pld" path="res://assets/icons/settings_unselected.svg" id="8_enrou"]
@@ -46,57 +48,14 @@ script = ExtResource("2_umppo")
 current_tab = 2
 metadata/_custom_type_script = "uid://bh4clvdw2p7rh"
 
-[node name="Map" type="Control" parent="VBoxContainer/TabsContainer" unique_id=1944637371]
+[node name="Map" parent="VBoxContainer/TabsContainer" unique_id=1571025323 instance=ExtResource("3_44ocu")]
 layout_mode = 2
-mouse_filter = 1
-metadata/tab_name = &"map"
-
-[node name="ColorRect" type="ColorRect" parent="VBoxContainer/TabsContainer/Map" unique_id=1839114395]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 1
-color = Color(0.8246124, 0.0001477614, 0.70411813, 1)
-
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/TabsContainer/Map" unique_id=875623084]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/TabsContainer/Map/VBoxContainer" unique_id=1372627595]
-layout_mode = 2
-mouse_filter = 1
-theme_override_styles/panel = ExtResource("3_gvu3n")
-
-[node name="Label" type="Label" parent="VBoxContainer/TabsContainer/Map/VBoxContainer/PanelContainer" unique_id=2126063429]
-layout_mode = 2
-text = "Carte Shutter"
-label_settings = ExtResource("4_44ocu")
-horizontal_alignment = 1
 
 [node name="Conversations" parent="VBoxContainer/TabsContainer" unique_id=365645799 instance=ExtResource("3_1a2w8")]
 layout_mode = 2
 
-[node name="Photo" type="Control" parent="VBoxContainer/TabsContainer" unique_id=690794277]
+[node name="Photo" parent="VBoxContainer/TabsContainer" unique_id=433235752 instance=ExtResource("5_8cpav")]
 layout_mode = 2
-mouse_filter = 1
-metadata/tab_name = &"photo"
-
-[node name="ColorRect" type="ColorRect" parent="VBoxContainer/TabsContainer/Photo" unique_id=1502259998]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 1
-color = Color(0, 0, 0, 1)
 
 [node name="Settings" type="Control" parent="VBoxContainer/TabsContainer" unique_id=1679863727]
 layout_mode = 2

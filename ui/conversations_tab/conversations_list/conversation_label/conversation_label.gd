@@ -19,7 +19,7 @@ var group: Dictionary
 
 
 func _ready() -> void:
-	Conversations.conversation_updated.connect(_on_conversation_updated)
+	ConversationsTab.conversation_updated.connect(_on_conversation_updated)
 	open_conversation_btn.pressed.connect(open_conversation.emit.bind(conversation_name))
 	
 	group = Conversations.conversations[conversation_name].group

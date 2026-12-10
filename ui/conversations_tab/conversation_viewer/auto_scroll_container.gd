@@ -10,6 +10,8 @@ signal reached_bottom
 @export var bottom_threshold: float = 8.0
 @export var smooth_scroll: bool = false
 @export var smooth_duration: float = 0.2
+@onready var shadow_top: TextureRect = %ShadowTop
+@onready var shadow_bottom: TextureRect = %ShadowBottom
 
 var swipping: bool = false
 var _stick_to_bottom: bool = true
@@ -25,6 +27,8 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	shadow_top.visible = scroll_vertical != 0
+	shadow_bottom.visible = not _stick_to_bottom
 	if swipping:
 		scroll_vertical = _last_scroll_value
 	else:

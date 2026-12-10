@@ -1,0 +1,21 @@
+~ start
+maman: Coucou mon chéri
+- Slt gros
+- Wesh maman
+- Je vais frapper un mec[if GameStates.essaie_desquiver_rixe > 3]
+	maman: dzqdqz
+
+=> END
+
+
+~ balancer_la_rixe
+player: Maman jai peur on va se peter la gueule
+maman: quoien ?
+=> END
+
+
+~ bonjour
+% maman: bonjour
+% maman: yo
+% maman: caca
+=> END

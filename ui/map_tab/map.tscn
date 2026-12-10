@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dk7y0y2sushvg"]
+
+[ext_resource type="StyleBox" uid="uid://cqdo3ndymyfwu" path="res://assets/resources/theme/stylebox/border_bottom_panel.tres" id="1_vhjp6"]
+[ext_resource type="LabelSettings" uid="uid://bbrnyy3lln5o" path="res://assets/resources/theme/label_settings/tab_title.tres" id="2_4gve6"]
+[ext_resource type="Texture2D" uid="uid://xhl8s28hiafw" path="res://assets/images/clignancourt.svg" id="3_0kpnk"]
+
+[node name="Map" type="Control" unique_id=1571025323]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+metadata/tab_name = &"map"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=49986161]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+texture = ExtResource("3_0kpnk")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2011576973]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=1395933216]
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/panel = ExtResource("1_vhjp6")
+
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer" unique_id=575270006]
+layout_mode = 2
+text = "Carte Shutter"
+label_settings = ExtResource("2_4gve6")
+horizontal_alignment = 1

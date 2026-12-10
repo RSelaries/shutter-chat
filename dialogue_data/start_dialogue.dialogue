@@ -21,7 +21,7 @@ $> wait(0.5)
 	player: nsm jmen fou de ce bouffon
 
 $> wait(0.5)
-$> Conversations.start_conv(Conversations.CREATION_GROUPE, "start")
+$> start_conv(Conversations.CREATION_GROUPE, "start")
 => END
 
 

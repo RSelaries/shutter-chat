@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://ly8q8e040acu"
+path="res://.godot/imported/daron.dialogue-8eecb973e4ebf4a85bbf74ef02700c42.tres"
+
+[deps]
+
+source_file="res://dialogue_data/daron.dialogue"
+dest_files=["res://.godot/imported/daron.dialogue-8eecb973e4ebf4a85bbf74ef02700c42.tres"]
+
+[params]
+
+defaults=true

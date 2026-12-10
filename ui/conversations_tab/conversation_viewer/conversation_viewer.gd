@@ -44,8 +44,6 @@ var _swipping_velocity: float
 @onready var messages_container: VBoxContainer = %MessagesContainer
 @onready var scroll_container: AutoScrollContainer = %ScrollContainer
 @onready var scroll_to_bottom_btn: Button = %ScrollToBottomBtn
-@onready var shadow_top: TextureRect = %ShadowTop
-@onready var shadow_bottom: TextureRect = %ShadowBottom
 @onready var writing_hint: HBoxContainer = %WritingHint
 @onready var wrinting_pfp: TextureRect = %WrintingPfp
 
@@ -72,8 +70,6 @@ func _exit_tree() -> void:
 
 
 func _process(delta: float) -> void:
-	shadow_top.visible = scroll_container.scroll_vertical != 0
-	shadow_bottom.visible = not scroll_container._stick_to_bottom
 	if _swipping:
 		offset_transform_position.x = _swipping_value
 	else:
@@ -96,7 +92,7 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func start(res: DialogueResource, cue: String = "") -> void:
-	temporary_game_states = [self, Conversations.conversations_tab]
+	temporary_game_states = [self, ConversationsTab.conversations_tab]
 	dialogue_resource = res
 	dialogue_line = await dialogue_resource.get_next_dialogue_line(cue, temporary_game_states)
 
@@ -109,9 +105,9 @@ func next(next_id: String) -> void:
 
 ## Apply any changes to the balloon given a new [DialogueLine].
 func apply_dialogue_line() -> void:
-	# Update responses
+	# Hide responses
+	responses_menu.responses = []
 	no_response.show()
-	responses_menu.responses = dialogue_line.responses
 	
 	# Wait before showing line
 	if dialogue_line.character != "player":
@@ -125,6 +121,9 @@ func apply_dialogue_line() -> void:
 		
 		# Hide writing prompt
 		writing_hint.hide()
+	
+	# Update responses
+	responses_menu.responses = dialogue_line.responses
 	
 	# Create new message
 	if dialogue_line.character and dialogue_line.text:
@@ -189,6 +188,8 @@ func add_status(status: String, notif: bool = true) -> void:
 
 
 func _on_response_selected(response: DialogueResponse) -> void:
+	responses_menu.responses = []
+	no_response.show()
 	next(response.next_id)
 
 
