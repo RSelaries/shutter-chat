@@ -1,0 +1,55 @@
+~ start
+$> add_status("%s a ajouté %s au groupe." % [Characters.AMI_1.display_name, Characters.ENNEMI_1.display_name], false)
+$> add_status("%s vous a ajouté au groupe." % [Characters.AMI_1.display_name])
+$> wait(1.0)
+
+ami_1: eh sale batar on sait cque ta dis
+$> wait(2)
+ennemi_1: vs etes qui wsh ?
+
+- [#action,#icon=quit][i]Quitter le groupe[/i]
+	=> quitter_groupe
+- t ki pour parler de ma reus
+	player: t ki pour parler de ma reus
+	
+	ennemi_1: jla bz et ta mère aussi tu va faire koi?
+	
+	- [#action,#icon=quit][i]Quitter le groupe[/i]
+		=> quitter_groupe
+	
+	- ah w t'es sur?
+		player: ah w t'es sur?
+		
+		ennemi_1: tu vs faire koi meme?
+	
+	- tu veux jte bz ta race?
+		player: tu veux jte bz ta race?
+		ennemi_1: 
+		$> wait(2)
+		$> add_status("%s a ajouté Karim67 au groupe." % Characters.ENNEMI_1.display_name)
+		$> wait(0.5)
+		ennemi_1: vsy vien stade si t pas une pute comme ta reus
+		$> wait(0.8)
+		ami_1: ca sert a r de ramener tes pote
+		$> wait(0.3)
+		ami_1: on vs bz
+		$> add_status("%s a ajouté BsmlhLesTenebs au groupe." % Characters.ENNEMI_1.display_name)
+		$> wait(0.7)
+		ennemi_1: et vous allez faire quoi même ?
+		$> add_status("%s a ajouté Grandukartié au groupe." % Characters.AMI_1.display_name)
+		$> wait(0.5)
+		$> add_status("%s a ajouté Youss465 au groupe." % Characters.ENNEMI_1.display_name)
+		$> wait(0.7)
+	
+	- az jm'en branle t paro mec tecal
+		player: az jm'en branle t paro mec tecal
+		[#action,#icon=quit][i]Quitter le groupe[/i]
+		=> quitter_groupe
+
+=> END
+
+~ quitter_groupe
+$> quit_group.emit()
+#$> wait(1)
+#$> start_conv(START_CONVERSATION, "groupe_quitte")
+=> END

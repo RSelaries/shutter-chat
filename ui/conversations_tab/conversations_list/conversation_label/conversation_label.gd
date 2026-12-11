@@ -50,4 +50,4 @@ func _on_conversation_updated(conv_name: StringName) -> void:
 			return
 	else:
 		var plural: String = "s" if messages_non_lus > 1 else ""
-		conversation_status.text = "Vous avez %s message%s non lus." % [messages_non_lus, plural]
+		conversation_status.text = "Vous avez %s message%s non lu%s." % [messages_non_lus, plural, plural]

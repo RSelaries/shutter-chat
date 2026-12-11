@@ -3,7 +3,7 @@ extends Node
 
 
 const START_CONVERSATION = &"start_conversation"
-const CREATION_GROUPE = &"creation_groupe"
+const GROUPE_BAGARRE = &"creation_groupe"
 
 
 ## A dictionnary of all groups

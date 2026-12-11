@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dlp1kx7q38we"
+path="res://.godot/imported/groupe_bagarre.dialogue-f6de53d7e388f0417b18cc69ee311c46.tres"
+
+[deps]
+
+source_file="res://dialogue_data/groupe_bagarre.dialogue"
+dest_files=["res://.godot/imported/groupe_bagarre.dialogue-f6de53d7e388f0417b18cc69ee311c46.tres"]
+
+[params]
+
+defaults=true
