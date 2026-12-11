@@ -1,21 +1,26 @@
-~ start
-maman: Coucou mon chéri
-- Slt gros
-- Wesh maman
-- Je vais frapper un mec[if GameStates.essaie_desquiver_rixe > 3]
-	maman: dzqdqz
-
+# À chaque fois que le joueur ouvre la conversation
+~ loop
+- [#action]appeler daron => appeller
+- papa je crois j'ai un prblm [if essaie_desquiver_rixe > 1 /] => probleme
+- [#action]Ne rien faire
 => END
 
 
-~ balancer_la_rixe
-player: Maman jai peur on va se peter la gueule
-maman: quoien ?
+# Conversation par défaut au début du jeu
+~ info
+daron: maman est sortie voir des copines, si tu as un problème appelle moi directement
+player: k
 => END
 
 
-~ bonjour
-% maman: bonjour
-% maman: yo
-% maman: caca
+~ appeller
+daron: Désole je peux pas te répondre je suis en réunion, qu'est-ce qui se passe?
+- rien pardon
+	player: rien pardon
+=> END
+
+
+~ probleme
+player: papa je crois j'ai un prblm
+daron: oki cool
 => END

@@ -16,11 +16,12 @@ static var conversations_list: ConversationsList
 signal _conversation_updated(conversation_name: StringName)
 
 
-static func start_conv(conversation_name: StringName, cue: String) -> void:
+static func start_conv(conversation_name: StringName, cue: String, options: Dictionary[String, Variant] = {}) -> void:
 	# If the conversation viewer was not created yet
 	if not Conversations.conversations[conversation_name].group.get("node"):
 		var new_conv: ConversationViewer = ConversationViewer.SCENE.instantiate()
 		new_conv.group = Conversations.conversations[conversation_name].group
+		new_conv.options = options
 		# connect previous button
 		new_conv.quit_conversation.connect(conversation_panel.hide)
 		new_conv.quit_group.connect(func():
@@ -33,6 +34,7 @@ static func start_conv(conversation_name: StringName, cue: String) -> void:
 		new_conv.updated.connect(conversation_updated.emit.bind(conversation_name))
 		conversations_tab.conversation_panel.add_child(new_conv)
 		Conversations.conversations[conversation_name].group.node = new_conv
+	
 	var conv_node: ConversationViewer = Conversations.conversations[conversation_name].group.node
 	conv_node.start(Conversations.conversations[conversation_name].resource, cue)
 	conversation_updated.emit(conversation_name)
@@ -50,6 +52,8 @@ func _ready() -> void:
 	AppTab.find_tab(&"conversations").node = self
 	conversation_panel.hide()
 	conversations_list.open_conversation.connect(_open_conversation)
+	start_conv(Conversations.DARON, "info", {"auto_advance": true, "on_open": "loop"})
+	start_conv(Conversations.EDUC, "info", {"auto_advance": true, "on_open": "loop"})
 
 
 func _open_conversation(conversation_name: StringName) -> void:

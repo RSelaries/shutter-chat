@@ -9,6 +9,7 @@ const RESPONSE_ACTION = preload("uid://biu3innq4dhnw")
 @export var is_placeholder: bool = false
 
 var response: DialogueResponse
+var disabled: bool = false
 
 @onready var response_content: RichTextLabel = $ResponseContent
 @onready var icon: TextureButton = $Icon
@@ -26,3 +27,5 @@ func _ready() -> void:
 			icon.texture_normal = Icons.icons_list.action
 		if response.get_tag_value("icon") != "":
 			icon.texture_normal = Icons.icons_list[response.get_tag_value("icon")]
+	
+	if disabled: hide()

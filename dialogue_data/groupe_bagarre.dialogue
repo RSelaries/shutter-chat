@@ -49,6 +49,7 @@ ennemi_1: vs etes qui wsh ?
 => END
 
 ~ quitter_groupe
+$> essaie_desquiver_rixe += 1
 $> quit_group.emit()
 #$> wait(1)
 #$> start_conv(START_CONVERSATION, "groupe_quitte")

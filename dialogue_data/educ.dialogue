@@ -1,0 +1,10 @@
+# À chaque fois que le joueur ouvre la conversation
+~ loop
+- [#action]Ne rien faire
+=> END
+
+
+# Conversation par défaut au début du jeu
+~ info
+educ: Aujourd'hui on est au Talus de 14h à 19h. Si vous voulez passer il y a aura des consoles
+=> END

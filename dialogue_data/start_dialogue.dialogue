@@ -12,9 +12,10 @@ ami_1: eh ya un tdc il prl trop sur ta reus
 		player: c ki ce balanik?
 
 - m'en blc
+	$> essaie_desquiver_rixe += 1
 	player: m'en blc
 	$> wait(0.5)
-	- elle  se debrouille
+	- elle se debrouille
 		player: elle  se debrouille
 	$> wait(0.8)
 	ami_1: mskn il dit c'est la salop a tout le monde

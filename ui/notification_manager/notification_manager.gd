@@ -9,7 +9,7 @@ func _ready() -> void:
 	await get_tree().create_timer(0.5).timeout
 
 
-func show_notification(notif: Notification.Notif, callable: Callable = Callable()) -> void:
+func show_notification(notif: Notification.Notif, duration: float = 2.0, callable: Callable = Callable()) -> void:
 	var new_notif: Notification = Notification.SCENE.instantiate()
 	new_notif.notif = notif
 	new_notif.destroy_signal = notif.destroy_signal
@@ -27,6 +27,6 @@ func show_notification(notif: Notification.Notif, callable: Callable = Callable(
 	new_notif.show()
 	var tween := create_tween()
 	tween.tween_property(new_notif, ^"offset_transform_position:y", 0, 0.7)
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(duration).timeout
 	
 	new_notif.queue_free()

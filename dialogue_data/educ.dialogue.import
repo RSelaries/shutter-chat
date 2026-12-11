@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bk8t7t3atvnrx"
+path="res://.godot/imported/educ.dialogue-095c51967d81ebc174c293791485efe9.tres"
+
+[deps]
+
+source_file="res://dialogue_data/educ.dialogue"
+dest_files=["res://.godot/imported/educ.dialogue-095c51967d81ebc174c293791485efe9.tres"]
+
+[params]
+
+defaults=true

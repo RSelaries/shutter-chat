@@ -16,8 +16,6 @@ const WAIT_TIME_PER_CARACTER = 0.05
 const MESSAGE_WAIT_TIME = 0.5
 
 
-#var conversation_name: String
-#var conversation_icon: Texture2D
 var group: Dictionary
 
 ## The dialogue resource
@@ -28,13 +26,18 @@ var temporary_game_states: Array = []
 var locals: Dictionary = {}
 ## The current line
 var dialogue_line: DialogueLine: set = _set_dialogue_line
+## Additionnal options
+var options: Dictionary[String, Variant] = {}
 
 var _previous_dialogue_line: DialogueLine = null
-#var _next_dialogue_line: DialogueLine
 var _scrolling: bool = false
 var _swipping: bool = false
 var _swipping_value: float = 0.0
 var _swipping_velocity: float
+var _auto_advance: bool = false
+var _on_open: String = ""
+var _dialogue_on_open: bool = false
+var _in_conversation: bool = false
 
 
 @onready var quit_conversation_btn: TextureButton = %QuitConversationBtn
@@ -49,7 +52,17 @@ var _swipping_velocity: float
 
 
 func _ready() -> void:
+	# Options
+	if options.has("auto_advance"):
+		_auto_advance = options.get("auto_advance")
+	if options.has("on_open"):
+		_dialogue_on_open = true
+		_on_open = options.get("on_open")
+	
 	# Signals
+	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
+	GameStates.game_states_changed.connect(_on_game_states_changed)
+	visibility_changed.connect(_on_visivility_changed)
 	responses_menu.response_selected.connect(_on_response_selected)
 	quit_conversation_btn.pressed.connect(quit_conversation.emit)
 	scroll_container.request_scroll_to_bottom.connect(scroll_to_bottom_btn.show)
@@ -92,6 +105,7 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func start(res: DialogueResource, cue: String = "") -> void:
+	_in_conversation = true
 	temporary_game_states = [self, ConversationsTab.conversations_tab, Characters.new()]
 	dialogue_resource = res
 	dialogue_line = await dialogue_resource.get_next_dialogue_line(cue, temporary_game_states)
@@ -110,7 +124,7 @@ func apply_dialogue_line() -> void:
 	no_response.show()
 	
 	# Wait before showing line
-	if dialogue_line.character != "player":
+	if dialogue_line.character != "player" and not _auto_advance:
 		# Show writing hint
 		if dialogue_line.text != "":
 			writing_hint.show()
@@ -141,14 +155,14 @@ func apply_dialogue_line() -> void:
 		group.log.append({"text": dialogue_line.text, "character": dialogue_line.character})
 		
 		# Send notification if message not visible
-		if not is_visible_in_tree():
+		if not is_visible_in_tree() and not _auto_advance:
 			var notif_text: String = dialogue_line.text
 			if notif_text.length() >= 144:
 				notif_text = notif_text.substr(0, 143) + "..."
 			var notif: Notification.Notif = Notification.Notif.create(group.name, dialogue_line.text, group.icon)
 			notif.destroy_signal = visibility_changed
 			group.unread += 1
-			NotificationManager.show_notification(notif, open_conversation.emit)
+			NotificationManager.show_notification(notif, 2.0, open_conversation.emit)
 	
 	# Conversation updated
 	updated.emit()
@@ -157,13 +171,15 @@ func apply_dialogue_line() -> void:
 	if dialogue_line.responses.size() > 0:
 		no_response.hide()
 		responses_menu.focus_first_item()
-	else:
+		return
+	elif not _auto_advance:
 		if dialogue_line.time in ["auto", ""]:
 			await get_tree().create_timer(MESSAGE_WAIT_TIME).timeout
 		else:
 			var time: float = dialogue_line.time.to_float()
 			await get_tree().create_timer(time).timeout
-		next(dialogue_line.next_id)
+	
+	next(dialogue_line.next_id)
 
 
 func add_status(status: String, notif: bool = true) -> void:
@@ -184,7 +200,22 @@ func add_status(status: String, notif: bool = true) -> void:
 			var notification_obj: Notification.Notif = Notification.Notif.create(group.name, status, group.icon)
 			notification_obj.destroy_signal = visibility_changed
 			group.unread += 1
-			NotificationManager.show_notification(notification_obj, open_conversation.emit)
+			NotificationManager.show_notification(notification_obj, 2.0, open_conversation.emit)
+
+
+func _on_visivility_changed() -> void:
+	if not is_node_ready(): return
+	if _in_conversation: return
+	if not _dialogue_on_open: return
+	if not is_visible_in_tree(): return
+	
+	start(dialogue_resource, _on_open)
+
+
+func _on_game_states_changed() -> void:
+	if not responses_menu.responses.is_empty():
+		dialogue_line.refresh()
+		responses_menu.responses = dialogue_line.responses
 
 
 func _on_response_selected(response: DialogueResponse) -> void:
@@ -197,3 +228,9 @@ func _set_dialogue_line(line: DialogueLine) -> void:
 	dialogue_line = line
 	if is_instance_valid(line):
 		apply_dialogue_line()
+
+
+func _on_dialogue_ended(res: DialogueResource) -> void:
+	if res != dialogue_resource: return
+	_auto_advance = false
+	_in_conversation = false
