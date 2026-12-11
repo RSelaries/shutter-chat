@@ -23,7 +23,7 @@ Les données des discussions sont gérées par l'autoload `Conversations` (*res:
 - Un **tableau** *"conversations"* qui contient le groupe et la resource de chaque conversation.
 <br>*ex:*
 
-```python
+```gdscript
 var conversations: Dictionnary[StringName, Dictionnary] = {
 	START_CONVERSATION {
 		"group": groups.ami_1,
@@ -34,7 +34,7 @@ var conversations: Dictionnary[StringName, Dictionnary] = {
 
 - Un **tableau** qui contient les informations des groupes (les discussions ouvertes)
 <br>*ex:*
-```python
+```gdscript
 var groups = {
 	"ami_1": {
 		"name": "Ami 1",
@@ -54,7 +54,7 @@ La classe `Characters` (*res://dialogue_data/characters.gd*) contient les inform
 
 - Un **tableau** pour chaque personnage qui contient son nom et sa photo de profil
 <br>*ex:*
-```python
+```gdscript
 const PLAYER = {
 	"display_name": "Toi",
 	"pfp": DEFAULT_PFP
@@ -63,7 +63,7 @@ const PLAYER = {
 
 - Un **tableau** qui contient les infos de **tous** les personnages
 <br>*ex:*
-```python
+```gdscript
 const characters_list: Dictionary[StringName, Dictionary] = {
 	"player": PLAYER,
 	"ami_1": AMI_1,
