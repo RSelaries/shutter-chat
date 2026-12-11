@@ -37,6 +37,8 @@ window/size/window_height_override=960
 window/stretch/mode="canvas_items"
 window/stretch/aspect="keep_width"
 window/handheld/orientation=1
+mouse_cursor/custom_image="uid://bvy1o4djmhwak"
+mouse_cursor/custom_image_hotspot=Vector2(12, 7)
 
 [editor_plugins]
 
