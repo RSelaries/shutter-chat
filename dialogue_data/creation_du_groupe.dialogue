@@ -19,14 +19,14 @@ player: Ouais gros connard vas niker ta race
 $> wait(3)
 ennemi_1: eh vs etes qui wsh ?
 $> wait(2)
-$> add_status("%s a ajouté Karim67 au groupe." % Characters.ENNEMI_1.display_name)
+$> add_status("%s a ajouté Karim67 au groupe." % Character.ENNEMI_1.display_name)
 $> wait(0.5)
-$> add_status("%s a ajouté BsmlhLesTenebs au groupe." % Characters.ENNEMI_1.display_name)
+$> add_status("%s a ajouté BsmlhLesTenebs au groupe." % Character.ENNEMI_1.display_name)
 $> wait(0.7)
 ennemi_1: et vous allez faire quoi même ?
 $> wait(0.7)
 ami_1: vs nous faite pas peur bande de zgegs
-$> add_status("%s a ajouté Grandukartié au groupe." % Characters.AMI_1.display_name)
+$> add_status("%s a ajouté Grandukartié au groupe." % Character.AMI_1.display_name)
 
 $> wait(0.5)
 - Eh les vars en vrai jmen branle

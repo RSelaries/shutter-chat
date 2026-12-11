@@ -92,7 +92,7 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func start(res: DialogueResource, cue: String = "") -> void:
-	temporary_game_states = [self, ConversationsTab.conversations_tab]
+	temporary_game_states = [self, ConversationsTab.conversations_tab, Characters.new()]
 	dialogue_resource = res
 	dialogue_line = await dialogue_resource.get_next_dialogue_line(cue, temporary_game_states)
 

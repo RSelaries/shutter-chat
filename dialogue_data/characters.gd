@@ -13,9 +13,17 @@ const characters_list: Dictionary[StringName, Dictionary] = {
 	"ennemi_1": ENNEMI_1,
 }
 
-const PLAYER = { "display_name": "Toi", "pfp": DEFAULT_PFP }
+const PLAYER = { "display_name": "Toi", "name": "Athavan", "pfp": DEFAULT_PFP }
 const AMI_1 = { "display_name": "John Pork (Ami 1)", "pfp": JOHN_PORK_PFP }
 const ENNEMI_1 = { "display_name": "Mamadou des Doucettes", "pfp": SOYJACK_PFP }
+
+
+# Used for DialogueManager
+var name: String = "characters"
+
+
+static func get_player_name() -> String:
+	return characters_list.player.name
 
 
 static func get_character_name(character_id: StringName) -> String:
@@ -30,15 +38,3 @@ static func get_character_pfp(character_id: StringName) -> Texture2D:
 	if dict:
 		return dict.get(&"pfp")
 	return null
-
-
-class Character extends RefCounted:
-	var display_name: String
-	var pfp: Texture2D
-	
-	func _init(c_name: String, c_tex: Texture2D) -> void:
-		display_name = c_name
-		pfp = c_tex
-	
-	func _to_string() -> String:
-		return "<Character %s>" % display_name

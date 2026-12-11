@@ -23,5 +23,6 @@ func _ready() -> void:
 		response_content.add_theme_stylebox_override(&"normal", RESPONSE_NORMAL)
 		if response.has_tag("action") or response.has_tag("quit"):
 			response_content.add_theme_stylebox_override(&"normal", RESPONSE_ACTION)
+			icon.texture_normal = Icons.icons_list.action
 		if response.get_tag_value("icon") != "":
 			icon.texture_normal = Icons.icons_list[response.get_tag_value("icon")]
