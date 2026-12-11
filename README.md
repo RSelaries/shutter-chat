@@ -23,24 +23,24 @@ Les données des discussions sont gérées par l'autoload `Conversations` (*res:
 - Un **tableau** *"conversations"* qui contient le groupe et la resource de chaque conversation.
 <br>*ex:*
 
-```gdscript
+```python
 var conversations: Dictionnary[StringName, Dictionnary] = {
-	START_CONVERSATION {
-		"group": groups.ami_1,
-		"resource": preload("uid://bkr51cajdsf6r"),
-	}
+  START_CONVERSATION {
+    "group": groups.ami_1,
+    "resource": preload("uid://bkr51cajdsf6r"),
+  }
 }
 ```
 
 - Un **tableau** qui contient les informations des groupes (les discussions ouvertes)
 <br>*ex:*
-```gdscript
+```python
 var groups = {
-	"ami_1": {
-		"name": "Ami 1",
-		"icon": Characters.JOHN_PORK_PFP,
-		"unread": 0, "log": [], "node": null
-	},
+  "ami_1": {
+    "name": "Ami 1",
+    "icon": Characters.JOHN_PORK_PFP,
+    "unread": 0, "log": [], "node": null
+  },
 }
 ```
 
@@ -54,20 +54,20 @@ La classe `Characters` (*res://dialogue_data/characters.gd*) contient les inform
 
 - Un **tableau** pour chaque personnage qui contient son nom et sa photo de profil
 <br>*ex:*
-```gdscript
+```python
 const PLAYER = {
-	"display_name": "Toi",
-	"pfp": DEFAULT_PFP
+  "display_name": "Toi",
+  "pfp": DEFAULT_PFP
 }
 ```
 
 - Un **tableau** qui contient les infos de **tous** les personnages
 <br>*ex:*
-```gdscript
+```python
 const characters_list: Dictionary[StringName, Dictionary] = {
-	"player": PLAYER,
-	"ami_1": AMI_1,
-	"ennemi_1": ENNEMI_1,
+  "player": PLAYER,
+  "ami_1": AMI_1,
+  "ennemi_1": ENNEMI_1,
 }
 ```
 
@@ -86,16 +86,16 @@ Les conversations s'écrivent comme des *dialogue* normaux de **Dialogue Manager
 
 - Les tags customs sont utilisés:
 
-	- `[#action]` : modifie le style de la réponse pour montrer que c'est une action est pas un message
+  - `[#action]` : modifie le style de la réponse pour montrer que c'est une action est pas un message
 
-	- `[#icon=icon_name]` : modifie l'îcone affichée à côté de la réponse
+  - `[#icon=icon_name]` : modifie l'îcone affichée à côté de la réponse
 
 - Les [fonctions](https://dialogue.nathanhoad.net/v4.x/conditions-and-mutations#mutations) suivantes sont disponibles:
-	
-	- `start_conv(conv_name: StringName, cue: String)` : pour lancer une conversation à un certain [titre](https://dialogue.nathanhoad.net/v4.x/writing-dialogue#cues-and-jumps)
+  
+  - `start_conv(conv_name: StringName, cue: String)` : pour lancer une conversation à un certain [titre](https://dialogue.nathanhoad.net/v4.x/writing-dialogue#cues-and-jumps)
 
-	-  `add_status(status: String, notif: bool = true)` : Qui permet d'ajouter un message d'information dans une conversations
-	<br>*ex:* `add_status("%s a ajouté Karim67 au groupe." % Character.ENNEMI_1.display_name)`
+  -  `add_status(status: String, notif: bool = true)` : Qui permet d'ajouter un message d'information dans une conversations
+  <br>*ex:* `add_status("%s a ajouté Karim67 au groupe." % Character.ENNEMI_1.display_name)`
 
-	- `get_player_name()` : renvoi le nom du joueur
-	<br>*ex:* `ami_1: Salut {{get_player_name()}} !`
+  - `get_player_name()` : renvoi le nom du joueur
+  <br>*ex:* `ami_1: Salut {{get_player_name()}} !`
